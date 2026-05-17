@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --eco-green: #1A7A4A;
+    --eco-green-dark: #145E38;
+    --eco-green-light: #E8F5EE;
+    --eco-green-mid: #2D9E63;
+  }
+
+  * { box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #F9FAFB; color: #1F2937; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-eco-green text-white rounded-lg px-4 py-2.5 font-semibold text-sm hover:bg-eco-green-dark transition-colors duration-150;
+  }
+  .btn-outline {
+    @apply border border-eco-green text-eco-green bg-transparent rounded-lg px-4 py-2.5 font-semibold text-sm hover:bg-eco-green-light transition-colors duration-150;
+  }
+  .input-field {
+    @apply border border-gray-200 rounded-lg px-3 py-2.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-eco-green focus:ring-opacity-30 focus:border-eco-green placeholder-gray-400;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 shadow-sm;
+  }
+
+  /* Badges urgencia */
+  .badge-baja    { @apply bg-gray-100 text-gray-700; }
+  .badge-media   { @apply bg-amber-50 text-amber-800; }
+  .badge-alta    { @apply bg-orange-50 text-orange-800; }
+  .badge-critica { @apply bg-red-100 text-red-800; }
+
+  /* Badges estado */
+  .badge-pendiente { background: #FEF3C7; color: #92400E; }
+  .badge-proceso   { background: #DBEAFE; color: #1E40AF; }
+  .badge-resuelto  { background: #D1FAE5; color: #065F46; }
+
+  /* Status dot */
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full bg-green-500;
+    animation: pulse-dot 2s infinite;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.nav-item-active {
+  background: #E8F5EE;
+  color: #1A7A4A;
+  border-left: 3px solid #1A7A4A;
+}
